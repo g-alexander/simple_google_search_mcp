@@ -1,0 +1,7 @@
+mcp
+asyncio
+aiohttp
+fastmcp
+trafilatura
+pydantic
+python-dotenv

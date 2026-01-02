@@ -10,7 +10,7 @@ from typing import Optional, List, Annotated
 from pydantic import BaseModel, Field
 
 
-# Загрузка переменных окружения из файла .env
+# Load environment variables from .env file
 load_dotenv()
 
 logging.basicConfig(level=logging.INFO)
@@ -45,7 +45,7 @@ async def web_search(query: Annotated[str, 'The search query.'],
                 'q': query,
                 'key': GOOGLE_API_KEY,
                 'cx': GOOGLE_SEARCH_ENGINE_ID,
-                'filter': 1,  # Включает фильтрацию дублированных записей
+                'filter': 1,  # Enables filtering of duplicate results
             }
             if site_search:
                 params['siteSearch'] = site_search
@@ -85,12 +85,12 @@ if __name__ == '__main__':
     if not GOOGLE_API_KEY or not GOOGLE_SEARCH_ENGINE_ID:
         raise ValueError("GOOGLE_API_KEY and GOOGLE_SEARCH_ENGINE_ID environment variables must be set.")
     
-    # Парсинг аргументов командной строки
-    parser = argparse.ArgumentParser(description='Google MCP Server - MCP сервер для интеграции с Google Custom Search API')
+    # Parse command line arguments
+    parser = argparse.ArgumentParser(description='Google MCP Server - MCP server for integration with Google Custom Search API')
     parser.add_argument('--host', type=str, default='0.0.0.0',
-                        help='Хост для запуска сервера (по умолчанию: 0.0.0.0)')
+                        help='Host to run the server on (default: 0.0.0.0)')
     parser.add_argument('--port', type=int, default=8000,
-                        help='Порт для запуска сервера (по умолчанию: 8000)')
+                        help='Port to run the server on (default: 8000)')
     
     args = parser.parse_args()
     

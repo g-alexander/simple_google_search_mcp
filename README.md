@@ -1,153 +1,155 @@
-# Google MCP Server
+# Simple Google MCP Server
 
-MCP-сервер для интеграции с Google Custom Search API и загрузки веб-контента. Данный сервис был разработан специально для использования с **Cline** - AI-ассистентом для разработки.
+MCP server for integration with Google Custom Search API and web content downloading. This service was specifically developed for use with **Cline** - an AI development assistant.
 
-## Описание
+## Description
 
-Сервер предоставляет два основных инструмента:
+The server provides two main tools:
 
-1. **web_search** - поиск информации в интернете через Google Custom Search API
-2. **download_url** - загрузка и очистка содержимого веб-страниц
+1. **web_search** - search the web using Google Custom Search API
+2. **download_url** - download and clean web page content
 
-Сервер работает по протоколу MCP (Model Context Protocol) и позволяет Cline выполнять веб-поиск и загружать содержимое страниц для контекстного анализа.
+The server operates using the MCP (Model Context Protocol) and allows Cline to perform web searches and load page content for contextual analysis.
 
-## Возможности
+## Features
 
-- 🌍 Поиск в Google с возможностью фильтрации по сайтам
-- 📄 Загрузка и очистка HTML-контента с использованием trafilatura
-- 🔧 Настраиваемое количество результатов поиска
-- 🎯 Поиск по конкретным сайтам
-- 🚀 Асинхронная обработка запросов
+- 🌍 Google search with site filtering capability
+- 📄 Download and clean HTML content using trafilatura
+- 🔧 Configurable number of search results
+- 🎯 Search on specific websites
+- 🚀 Asynchronous request processing
 
-## Требования
+## Requirements
 
 - Python 3.8+
-- API ключ Google Custom Search
-- ID поисковой системы Google (Search Engine ID)
+- Google Custom Search API Key
+- Google Search Engine ID (Search Engine ID)
 
-## Установка
+## Installation
 
-### 1. Клонирование репозитория
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/g-alexander/simple_google_search_mcp.git
 cd simple_google_search_mcp
 ```
 
-### 2. Установка зависимостей
+### 2. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Получение API ключей
+### 3. Get API keys
 
-Для работы с Google Custom Search API необходимо:
+To work with Google Custom Search API, you need to:
 
-1. Перейти в [Google Cloud Console](https://console.cloud.google.com/)
-2. Создать новый проект или выбрать существующий
-3. Включить API "Custom Search API"
-4. Создать учётные данные (API Key) в разделе "Credentials"
-5. Создать поисковую систему на [CSE](https://programmablesearchengine.google.com/)
-6. Получить ID поисковой системы (cx)
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new project or select an existing one
+3. Enable "Custom Search API"
+4. Create credentials (API Key) in the "Credentials" section
+5. Create a search engine on [CSE](https://programmablesearchengine.google.com/)
+6. Get the search engine ID (cx)
 
-### 4. Настройка переменных окружения
+### 4. Configure environment variables
 
-Вы можете настроить переменные окружения двумя способами:
+You can configure environment variables in two ways:
 
-#### Способ 1: Через переменные окружения системы
+#### Method 1: Through system environment variables
 
 **Linux/Mac:**
 ```bash
-export GOOGLE_API_KEY="ваш-api-ключ"
-export GOOGLE_SEARCH_ENGINE_ID="ваш-cx-id"
+export GOOGLE_API_KEY="your-api-key"
+export GOOGLE_SEARCH_ENGINE_ID="your-cx-id"
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:GOOGLE_API_KEY="ваш-api-ключ"
-$env:GOOGLE_SEARCH_ENGINE_ID="ваш-cx-id"
+$env:GOOGLE_API_KEY="your-api-key"
+$env:GOOGLE_SEARCH_ENGINE_ID="your-cx-id"
 ```
 
 **Windows (CMD):**
 ```cmd
-set GOOGLE_API_KEY=ваш-api-ключ
-set GOOGLE_SEARCH_ENGINE_ID=ваш-cx-id
+set GOOGLE_API_KEY=your-api-key
+set GOOGLE_SEARCH_ENGINE_ID=your-cx-id
 ```
 
-#### Способ 2: Через файл .env (рекомендуется)
+#### Method 2: Through .env file (recommended)
 
-1. Скопируйте файл `.env.example`:
+1. Copy the `.env.example` file:
    ```bash
    cp .env.example .env
    ```
 
-2. Откройте файл `.env` и заполните своими значениями:
+2. Open the `.env` file and fill in your values:
    ```env
-   GOOGLE_API_KEY=ваш-api-ключ
-   GOOGLE_SEARCH_ENGINE_ID=ваш-cx-id
+   GOOGLE_API_KEY=your-api-key
+   GOOGLE_SEARCH_ENGINE_ID=your-cx-id
    ```
 
-3. Файл `.env` автоматически загружается при запуске скрипта с помощью библиотеки `python-dotenv`.
+3. The `.env` file is automatically loaded when starting the script using the `python-dotenv` library.
 
-## Запуск
+> **Note:** The `.env` file should not be added to version control (it's already in `.gitignore`).
 
-### Запуск сервера
+## Running
+
+### Start the server
 
 ```bash
 python google_mcp_server.py
 ```
 
-Сервер будет запущен на `http://0.0.0.0:8000` по умолчанию.
+The server will start on `http://0.0.0.0:8000` by default.
 
-### Запуск с другими параметрами
+### Start with custom parameters
 
 ```bash
 python google_mcp_server.py --host 127.0.0.1 --port 3000
 ```
 
-## Интеграция с Cline
+## Integration with Cline
 
-Для использования этого MCP-сервера с Cline:
+To use this MCP server with Cline:
 
-1. Убедитесь, что сервер запущен и работает
-2. В настройках Cline добавьте MCP-сервер:
-   - Нажмите на иконку настроек CLine
-   - Перейдите в раздел "MCP Servers"
-   - Добавьте новый сервер с URL: `http://localhost:8000`
-3. После подключения Cline сможет:
-   - Выполнять веб-поиск через команду поиска
-   - Загружать и анализировать содержимое веб-страниц
-   - Использовать результаты поиска в контексте разработки
+1. Make sure the server is running and operational
+2. Add the MCP server in Cline settings:
+   - Click on the Cline settings icon
+   - Go to the "MCP Servers" section
+   - Add a new server with URL: `http://localhost:8000`
+3. After connecting, Cline will be able to:
+   - Perform web searches through the search command
+   - Download and analyze web page content
+   - Use search results in the development context
 
-## API Инструменты
+## API Tools
 
 ### web_search
 
-Выполняет поиск в Google.
+Performs Google search.
 
-**Параметры:**
-- `query` (str): Поисковый запрос (обязательный)
-- `site_search` (str, optional): Ограничить поиск конкретным сайтом
-- `result_count` (int, optional): Количество результатов (по умолчанию: 3)
+**Parameters:**
+- `query` (str): Search query (required)
+- `site_search` (str, optional): Limit search to a specific website
+- `result_count` (int, optional): Number of results (default: 3)
 
-**Возвращает:**
-Список результатов с полями:
-- `link`: URL страницы
-- `title`: Заголовок страницы
-- `snippet`: Описание страницы
+**Returns:**
+List of results with fields:
+- `link`: Page URL
+- `title`: Page title
+- `snippet`: Page description
 
 ### download_url
 
-Загружает и очищает содержимое веб-страницы.
+Downloads and cleans web page content.
 
-**Параметры:**
-- `url` (str): URL для загрузки (обязательный)
-- `max_page_length` (int, optional): Максимальная длина контента в символах
+**Parameters:**
+- `url` (str): URL to download (required)
+- `max_page_length` (int, optional): Maximum content length in characters
 
-**Возвращает:**
-Очищенный HTML контент страницы
+**Returns:**
+Cleaned HTML content of the page
 
-## Лицензия
+## License
 
 MIT License
